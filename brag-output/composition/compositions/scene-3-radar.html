@@ -1,0 +1,804 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      overflow: hidden;
+      padding: 40px 64px;
+    }
+
+    /* Phase 1: Full-width Deal Radar Workspace */
+    .radar-phase {
+      position: absolute;
+      inset: 40px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      opacity: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 26px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .topbar-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .cohort-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+    }
+
+    .model-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #059669;
+    }
+
+    .table-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .table-head {
+      display: grid;
+      grid-template-columns: 3.1fr 0.85fr 1.25fr 1.25fr 1.25fr 0.85fr 1.15fr;
+      gap: 16px;
+      padding: 18px 28px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #334155;
+    }
+
+    .table-row {
+      display: grid;
+      grid-template-columns: 3.1fr 0.85fr 1.25fr 1.25fr 1.25fr 0.85fr 1.15fr;
+      gap: 16px;
+      padding: 26px 28px;
+      border-bottom: 1px solid #e2e8f0;
+      align-items: center;
+      background: #ffffff;
+    }
+
+    .table-row.selected {
+      background: #eff6ff;
+      border-left: 5px solid #1d4ed8;
+    }
+
+    .co-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .co-meta {
+      font-size: 17px;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .tier-prime {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .tier-distress {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .tier-muted {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .mono-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .sub-val {
+      font-size: 16px;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    .dol-chip {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .ppp-ok {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    .ppp-alert {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 86px;
+      height: 46px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .status-chip {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .status-new {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Phase 2: Clean Two-Column Inspector + Evidence Drawer (zero overlap!) */
+    .drawer-phase {
+      position: absolute;
+      inset: 40px 64px;
+      display: grid;
+      grid-template-columns: 700px 1fr;
+      gap: 28px;
+      z-index: 20;
+      opacity: 0;
+    }
+
+    .target-summary-col {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 32px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    .sum-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      margin-bottom: 10px;
+    }
+
+    .sum-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .sum-sub {
+      font-size: 20px;
+      color: #334155;
+    }
+
+    .audit-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .audit-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+
+    .audit-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e40af;
+      margin-bottom: 4px;
+    }
+
+    .audit-val {
+      font-size: 21px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .audit-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    .evidence-drawer {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.10);
+      padding: 36px 42px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 18px;
+    }
+
+    .drawer-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .drawer-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      color: #334155;
+      margin-top: 6px;
+    }
+
+    .drawer-score {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 48px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1;
+    }
+
+    .drawer-score-denom {
+      font-size: 22px;
+      color: #334155;
+    }
+
+    .section-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .box-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #334155;
+    }
+
+    .pillar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pillar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transform-origin: left center;
+    }
+
+    .fill-navy { width: 22%; background: #1d4ed8; }
+    .fill-ink { width: 88%; background: #0f172a; }
+    .fill-emerald { width: 100%; background: #059669; }
+    .fill-amber { width: 38%; background: #d97706; }
+
+    .quote-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #1d4ed8;
+      border-radius: 10px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quote-text {
+      font-size: 24px;
+      line-height: 1.38;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      color: #334155;
+    }
+
+    .crm-footer {
+      margin-top: auto;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .crm-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .crm-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    .crm-badge-wrap {
+      position: relative;
+      width: 240px;
+      height: 50px;
+    }
+
+    .crm-btn {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 240px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .crm-btn-before {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .crm-btn-after {
+      background: #ecfdf5;
+      border: 2px solid #059669;
+      color: #065f46;
+      opacity: 0;
+    }
+
+    .cursor-pointer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 40;
+      pointer-events: none;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-3-radar" data-width="1920" data-height="1080">
+    <!-- Phase 1: Deal Radar Table -->
+    <div id="radar-phase" class="radar-phase">
+      <div id="radar-topbar" class="topbar">
+        <div class="topbar-left">
+          <div class="logo-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <span class="topbar-title">SuccessionScout · Deal Radar</span>
+          <span class="cohort-badge" data-layout-ignore="true">TX · NAICS 238220 · 25 SCORED</span>
+        </div>
+        <div class="model-pill" data-layout-ignore="true">
+          <span id="live-dot" class="live-dot"></span>
+          <span>drex-max-v1.2 + drex-max-finance</span>
+        </div>
+      </div>
+
+      <div id="radar-table" class="table-card">
+        <div class="table-head" data-layout-ignore="true">
+          <span>Company &amp; Market</span>
+          <span>Tenure</span>
+          <span>Est. Payroll</span>
+          <span>Headcount</span>
+          <span>PPP Distress</span>
+          <span>Readiness</span>
+          <span>Workflow</span>
+        </div>
+
+        <div id="row-1" class="table-row selected">
+          <div>
+            <div class="co-name">HOUK AIR CONDITIONING, INC</div>
+            <div class="co-meta" data-layout-ignore="true">GRAND PRAIRIE, TX · Exact Name+State · 26 snippets</div>
+            <span class="tier-badge tier-prime" data-layout-ignore="true">Prime Succession</span>
+          </div>
+          <div>
+            <div class="mono-val">60.3y</div>
+            <div class="sub-val" data-layout-ignore="true">Est. 1966</div>
+          </div>
+          <div>
+            <div class="mono-val">$6.92M</div>
+            <div class="sub-val" data-layout-ignore="true">$19.8M–$27.7M rev</div>
+          </div>
+          <div>
+            <div class="mono-val">377 (+50)</div>
+            <span class="dol-chip" data-layout-ignore="true">DOL 5500 FULL</span>
+          </div>
+          <div>
+            <span class="ppp-ok" data-layout-ignore="true">Forgiven</span>
+          </div>
+          <div>
+            <span class="score-pill">52.7</span>
+          </div>
+          <div>
+            <span class="status-chip" data-layout-ignore="true">Approved</span>
+          </div>
+        </div>
+
+        <div id="row-2" class="table-row">
+          <div>
+            <div class="co-name">CONSOLIDATED SERVICES OF NORTH AMERICA</div>
+            <div class="co-meta" data-layout-ignore="true">HOUSTON, TX · Fuzzy ZIP+Addr</div>
+            <span class="tier-badge tier-distress" data-layout-ignore="true">Distressed Turnaround</span>
+          </div>
+          <div>
+            <div class="mono-val">46.0y</div>
+            <div class="sub-val" data-layout-ignore="true">Est. 1980</div>
+          </div>
+          <div>
+            <div class="mono-val">$5.06M</div>
+            <div class="sub-val" data-layout-ignore="true">$14.5M–$20.3M rev</div>
+          </div>
+          <div>
+            <div class="mono-val">116 (+2)</div>
+            <span class="dol-chip" data-layout-ignore="true">DOL 5500 FULL</span>
+          </div>
+          <div>
+            <span class="ppp-alert" data-layout-ignore="true">Unforgiven 52%</span>
+          </div>
+          <div>
+            <span class="score-pill">51.1</span>
+          </div>
+          <div>
+            <span class="status-chip status-new" data-layout-ignore="true">New</span>
+          </div>
+        </div>
+
+        <div id="row-3" class="table-row">
+          <div>
+            <div class="co-name">MUELLER &amp; WILSON INC</div>
+            <div class="co-meta" data-layout-ignore="true">SAN ANTONIO, TX · Exact Name+State · 8 snippets</div>
+            <span class="tier-badge tier-muted" data-layout-ignore="true">Drex Analyzed</span>
+          </div>
+          <div>
+            <div class="mono-val">67.8y</div>
+            <div class="sub-val" data-layout-ignore="true">Est. 1959</div>
+          </div>
+          <div>
+            <div class="mono-val">$6.01M</div>
+            <div class="sub-val" data-layout-ignore="true">$17.2M–$24.1M rev</div>
+          </div>
+          <div>
+            <div class="mono-val">23 (+2)</div>
+            <span class="dol-chip" data-layout-ignore="true">DOL 5500 FULL</span>
+          </div>
+          <div>
+            <span class="ppp-ok" data-layout-ignore="true">Forgiven</span>
+          </div>
+          <div>
+            <span class="score-pill">48.7</span>
+          </div>
+          <div>
+            <span class="status-chip status-new" data-layout-ignore="true">New</span>
+          </div>
+        </div>
+
+        <div id="row-4" class="table-row">
+          <div>
+            <div class="co-name">THE LEE THOMPSON CO.</div>
+            <div class="co-meta" data-layout-ignore="true">HOUSTON, TX · Exact Name+State · 91% Successor</div>
+            <span class="tier-badge tier-muted" data-layout-ignore="true">Already Transitioned</span>
+          </div>
+          <div>
+            <div class="mono-val">65.8y</div>
+            <div class="sub-val" data-layout-ignore="true">Est. 1961</div>
+          </div>
+          <div>
+            <div class="mono-val">$2.43M</div>
+            <div class="sub-val" data-layout-ignore="true">$6.9M–$9.7M rev</div>
+          </div>
+          <div>
+            <div class="mono-val">28 (-3)</div>
+            <span class="dol-chip" data-layout-ignore="true">DOL 5500-SF</span>
+          </div>
+          <div>
+            <span class="ppp-ok" data-layout-ignore="true">Forgiven</span>
+          </div>
+          <div>
+            <span class="score-pill">47.6</span>
+          </div>
+          <div>
+            <span class="status-chip status-new" data-layout-ignore="true">New</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2: Two-column Active Inspector + Evidence Drawer (clean transition on click) -->
+    <div id="drawer-phase" class="drawer-phase">
+      <div id="target-summary" class="target-summary-col">
+        <div>
+          <div class="sum-eyebrow" data-layout-ignore="true">MULTI-SOURCE ENTITY RESOLUTION AUDIT</div>
+          <div class="sum-title">HOUK AIR CONDITIONING, INC</div>
+          <div class="sum-sub">Grand Prairie, TX · Exact Name+State (100% conf)</div>
+        </div>
+
+        <div class="audit-grid">
+          <div class="audit-card">
+            <div class="audit-label" data-layout-ignore="true">SBA PPP FOIA 150K+</div>
+            <div class="audit-val">$6.92M est. payroll · Forgiven (0%)</div>
+            <div class="audit-sub" data-layout-ignore="true">NAICS 238220 · 1 PPP draw</div>
+          </div>
+          <div class="audit-card">
+            <div class="audit-label" data-layout-ignore="true">TEXAS COMPTROLLER</div>
+            <div class="audit-val">Charter 1966-08-02 · 60.3 yrs active</div>
+            <div class="audit-sub" data-layout-ignore="true">TP# 17512315841 · Active</div>
+          </div>
+          <div class="audit-card">
+            <div class="audit-label" data-layout-ignore="true">DOL FORM 5500 FULL</div>
+            <div class="audit-val">377 active participants (+50 YoY delta)</div>
+            <div class="audit-sub" data-layout-ignore="true">EIN 751231584 · 2025 Filing</div>
+          </div>
+          <div class="audit-card">
+            <div class="audit-label" data-layout-ignore="true">CRAWL4AI + BBB DISCOVERY</div>
+            <div class="audit-val">26 verbatim snippets indexed</div>
+            <div class="audit-sub" data-layout-ignore="true">BBB + Corporate Website</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="evidence-drawer" class="evidence-drawer">
+        <div class="drawer-head">
+          <div>
+            <div class="drawer-title">Evidence &amp; Score Breakdown</div>
+            <div class="drawer-sub" data-layout-ignore="true">Prime Succession · Model: drex-max-v1.2 + drex-max-finance</div>
+          </div>
+          <div class="drawer-score">52.7<span class="drawer-score-denom"> / 100</span></div>
+        </div>
+
+        <div class="section-box">
+          <div class="box-label" data-layout-ignore="true">DETERMINISTIC 4-PILLAR READINESS FORMULA</div>
+
+          <div class="pillar-row">
+            <div class="pillar-meta"><span>Succession Signal (Drex System One)</span><span>9.54 / 45</span></div>
+            <div class="bar-track"><div id="bar-1" class="bar-fill fill-navy"></div></div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-meta"><span>Charter Tenure (60.3 yrs active)</span><span>17.58 / 20</span></div>
+            <div class="bar-track"><div id="bar-2" class="bar-fill fill-ink"></div></div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-meta"><span>Scale &amp; DOL 5500 Verification</span><span>20.00 / 20</span></div>
+            <div class="bar-track"><div id="bar-3" class="bar-fill fill-emerald"></div></div>
+          </div>
+          <div class="pillar-row">
+            <div class="pillar-meta"><span>Operational Strain Catalyst (80.2% Drex)</span><span>5.62 / 15</span></div>
+            <div class="bar-track"><div id="bar-4" class="bar-fill fill-amber"></div></div>
+          </div>
+        </div>
+
+        <div class="quote-card">
+          <div class="box-label" data-layout-ignore="true">VERBATIM CITATION (BBB + WEBSITE)</div>
+          <p class="quote-text">
+            “Family owned and operated heating and air company across Dallas-Fort Worth since 1962.”
+          </p>
+          <div class="quote-meta" data-layout-ignore="true">
+            <span>Dossier P(strain) = 0.8024 · BBB peak = 0.948</span>
+            <span>P(successor) = 0.024 · 161ms avg</span>
+          </div>
+        </div>
+
+        <div class="crm-footer">
+          <div>
+            <div class="crm-title">Outreach &amp; CRM Activation</div>
+            <div class="crm-sub" data-layout-ignore="true">Citation Email + Lob v1 Letter JSON Ready</div>
+          </div>
+          <div class="crm-badge-wrap">
+            <div id="crm-before" class="crm-btn crm-btn-before" data-layout-allow-overlap="true">Push To CRM</div>
+            <div id="crm-after" class="crm-btn crm-btn-after" data-layout-allow-overlap="true">Pushed To CRM ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cursor" class="cursor-pointer" data-layout-ignore="true">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="#0f172a" stroke="#ffffff" stroke-width="1.6">
+        <path d="M5 3l14 9-6.5 1.8L9 20.5 5 3z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    // Global slot: 8.74s -> 17.47s (local 0.00s -> 8.73s)
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#radar-phase", { opacity: 0, y: 14, x: 0, filter: "blur(0px)" });
+    gsap.set("#drawer-phase", { opacity: 0, x: 80, filter: "blur(6px)" });
+    gsap.set("#crm-after", { opacity: 0, scale: 0.94 });
+    gsap.set("#live-dot", { scale: 1, opacity: 1 });
+    gsap.set("#cursor", { x: 1420, y: 740, opacity: 0, scale: 1 });
+
+    // // beat-locked: 8.74s (local 0.00s) — Deal Radar workspace slides into view
+    tl.to("#radar-phase", { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0.02);
+
+    // Subtle beat-synced live Drex pulse
+    for (let t = 0.55; t <= 4.10; t += 1.09) {
+      tl.to("#live-dot", { scale: 1.35, opacity: 0.7, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1 }, t);
+    }
+
+    // // beat-grid: table rows arrive cleanly at 9.29s (0.55s), 9.83s (1.09s), 10.37s (1.63s), 10.93s (2.19s)
+    tl.fromTo("#row-1", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.30, ease: "power4.out" }, 0.55);
+    tl.fromTo("#row-2", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.30, ease: "power4.out" }, 1.09);
+    tl.fromTo("#row-3", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.30, ease: "power4.out" }, 1.63);
+    tl.fromTo("#row-4", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.30, ease: "power4.out" }, 2.19);
+
+    // Cursor glides onto Row 1 (local 3.45s -> 4.23s)
+    tl.to("#cursor", { x: 520, y: 270, opacity: 1, duration: 0.78, ease: "power3.inOut" }, 3.45);
+
+    // // beat-locked: 13.11s (local 4.37s) — cursor clicks Row 1
+    tl.to("#cursor", { scale: 0.82, duration: 0.07, ease: "power2.in", yoyo: true, repeat: 1 }, 4.37);
+    tl.to("#cursor", { opacity: 0, duration: 0.16, ease: "power2.out" }, 4.55);
+
+    // Phase 1 sweeps cleanly out as Phase 2 (Target Audit + Evidence Drawer) lands side-by-side
+    tl.to("#radar-phase", { opacity: 0, x: -60, filter: "blur(8px)", duration: 0.24, ease: "power3.in" }, 4.40);
+    tl.to("#drawer-phase", { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.42, ease: "power4.out" }, 4.56);
+
+    // 4 score pillar bars animate cleanly inside Evidence Drawer
+    tl.fromTo("#bar-1", { scaleX: 0 }, { scaleX: 1, duration: 0.50, ease: "power3.out" }, 4.95);
+    tl.fromTo("#bar-2", { scaleX: 0 }, { scaleX: 1, duration: 0.50, ease: "power3.out" }, 5.05);
+    tl.fromTo("#bar-3", { scaleX: 0 }, { scaleX: 1, duration: 0.50, ease: "power3.out" }, 5.15);
+    tl.fromTo("#bar-4", { scaleX: 0 }, { scaleX: 1, duration: 0.50, ease: "power3.out" }, 5.25);
+
+    // // beat-grid: 15.84s (local 7.10s) — CRM activation switches to Pushed To CRM
+    tl.to("#crm-after", { opacity: 1, scale: 1, duration: 0.26, ease: "power4.out" }, 7.10);
+
+    tl.to({}, { duration: 0.2 }, 8.53);
+
+    window.__timelines["scene-3-radar"] = tl;
+  </script>
+</template>

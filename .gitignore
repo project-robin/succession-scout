@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Data & Databases (raw downloads & local DuckDB artifacts)
+data/raw/
+data/*.duckdb
+data/*.duckdb.wal
+data/*.tmp
+
+# Node / Next.js / Trigger.dev
+node_modules/
+frontend/.next/
+frontend/out/
+trigger/dist/
+trigger/.trigger/
+*.tsbuildinfo
+
+# Logs & OS
+*.log
+.DS_Store
+
+# Video build scratch
+brag-output/snapshots/
+brag-output/composition/.hyperframes/
+brag-output/composition/renders/

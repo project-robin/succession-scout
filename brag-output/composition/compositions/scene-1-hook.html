@@ -1,0 +1,199 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.7) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.7) 1px, transparent 1px);
+      background-size: 64px 64px;
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 110px;
+    }
+
+    .stage-box {
+      position: relative;
+      width: 100%;
+      max-width: 1560px;
+      height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .layer-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .pill-warning {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 26px;
+      border-radius: 9999px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .headline-legacy {
+      font-size: 72px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+      max-width: 1260px;
+    }
+
+    .accent-red {
+      color: #b91c1c;
+    }
+
+    .subline-legacy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      color: #1e293b;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 18px 34px;
+    }
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    #hook-hero {
+      opacity: 0;
+    }
+
+    .brand-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+
+    .brand-name {
+      font-size: 58px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+    }
+
+    .cohort-pill {
+      padding: 10px 20px;
+      border-radius: 10px;
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .headline-hero {
+      font-size: 76px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: #0f172a;
+      max-width: 1360px;
+    }
+
+    .accent-navy {
+      color: #1d4ed8;
+    }
+
+    .subline-hero {
+      font-size: 32px;
+      font-weight: 600;
+      color: #334155;
+      letter-spacing: -0.01em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-1-hook" data-width="1920" data-height="1080">
+    <div class="stage-box">
+      <div id="hook-legacy" class="layer-card">
+        <div class="pill-warning">NO-CODE GTM PROTOTYPES</div>
+        <h1 class="headline-legacy">
+          <span class="accent-red">69%</span> headcounts dropped. Zero citations.
+        </h1>
+        <div class="subline-legacy">
+          Exact joins · Discarded PPP distress
+        </div>
+      </div>
+
+      <div id="hook-hero" class="layer-card">
+        <div class="brand-row">
+          <div class="brand-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="22" y2="12"></line>
+            </svg>
+          </div>
+          <span class="brand-name">SuccessionScout</span>
+          <span class="cohort-pill">TX · 238220</span>
+        </div>
+        <h2 class="headline-hero">
+          Code-First <span class="accent-navy">GTM Signal Engine</span>
+        </h2>
+        <p class="subline-hero">
+          Public filings + calibrated Drex signals
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#hook-legacy", { opacity: 1, filter: "blur(0px)", scale: 1 });
+    gsap.set("#hook-hero", { opacity: 0, filter: "blur(10px)", y: 18 });
+
+    // Beat-grid thesis swap at 1.64s
+    tl.to(
+      "#hook-legacy",
+      { opacity: 0, filter: "blur(10px)", scale: 0.97, duration: 0.20, ease: "power3.in" },
+      1.48
+    );
+
+    // // beat-grid: 1.64s
+    tl.to(
+      "#hook-hero",
+      { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.30, ease: "power4.out" },
+      1.64
+    );
+
+    tl.to({}, { duration: 0.2 }, 3.07);
+
+    window.__timelines["scene-1-hook"] = tl;
+  </script>
+</template>

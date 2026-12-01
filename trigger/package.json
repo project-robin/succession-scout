@@ -1,0 +1,17 @@
+{
+  "name": "successionscout-trigger",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Trigger.dev v3 scheduled sweeps, incremental Crawl4AI/Drex refresh, and CRM dispatch tasks for SuccessionScout",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "npx trigger.dev@latest dev"
+  },
+  "dependencies": {
+    "@trigger.dev/sdk": "^3.3.17"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  }
+}

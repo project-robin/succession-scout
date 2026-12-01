@@ -1,0 +1,1 @@
+"""SuccessionScout backend package."""

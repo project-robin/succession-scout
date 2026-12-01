@@ -1,0 +1,253 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+      background-size: 64px 64px;
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 58px 96px;
+      gap: 38px;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 20px;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+    }
+
+    .source-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 600;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 34px 38px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .kpi-card.highlight {
+      border: 2px solid #1d4ed8;
+      box-shadow: 0 14px 32px rgba(29, 78, 216, 0.10);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #334155;
+    }
+
+    .failure-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .metric-line {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .metric-big {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #0f172a;
+      line-height: 1;
+    }
+
+    .lift-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .distress-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    .card-detail {
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #1e293b;
+    }
+
+    .mono-inline {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #0f172a;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-2-funnel" data-width="1920" data-height="1080">
+    <div id="funnel-header" class="header-row">
+      <div>
+        <div class="eyebrow" data-layout-ignore="true">4 ENGINEERING FAILURES SOLVED · LIVE TX BENCHMARK</div>
+        <h2 class="section-title">1,219 SBA PPP Loans → 276 Aged TX Targets</h2>
+      </div>
+      <div class="source-tag" data-layout-ignore="true">Polars + DuckDB · 4-Stage ER</div>
+    </div>
+
+    <div class="kpi-grid">
+      <div id="kpi-1" class="kpi-card">
+        <div class="card-top">
+          <span class="card-kicker" data-layout-ignore="true">ENTITY RESOLUTION</span>
+          <span class="failure-badge" data-layout-ignore="true">FIX #2</span>
+        </div>
+        <div class="metric-line">
+          <span class="metric-big">276</span>
+          <span class="card-detail">of 1,016 PPP borrowers (&gt;= 30y)</span>
+        </div>
+        <p class="card-detail">
+          <span class="mono-inline">211</span> exact · <span class="mono-inline">64</span> fuzzy · <span class="mono-inline">1</span> Drex arbiter
+        </p>
+      </div>
+
+      <div id="kpi-2" class="kpi-card highlight">
+        <div class="card-top">
+          <span class="card-kicker" data-layout-ignore="true">DOL FORM 5500 + 5500-SF</span>
+          <span class="failure-badge" data-layout-ignore="true">FIX #1</span>
+        </div>
+        <div class="metric-line">
+          <span class="metric-big">51.4%</span>
+          <span id="lift-callout" class="lift-pill">+20.0pp vs 31.4% baseline</span>
+        </div>
+        <p class="card-detail">
+          <span class="mono-inline">142 / 276</span> matched (<span class="mono-inline">28</span> Full + <span class="mono-inline">114</span> SF)
+        </p>
+      </div>
+
+      <div id="kpi-3" class="kpi-card">
+        <div class="card-top">
+          <span class="card-kicker" data-layout-ignore="true">UNFORGIVEN PPP DISTRESS</span>
+          <span class="failure-badge" data-layout-ignore="true">FIX #3</span>
+        </div>
+        <div class="metric-line">
+          <span class="metric-big">4</span>
+          <span class="distress-pill">$2.35M unforgiven</span>
+        </div>
+        <p class="card-detail">
+          Payroll underwriting + &gt;=10% distress flags
+        </p>
+      </div>
+
+      <div id="kpi-4" class="kpi-card">
+        <div class="card-top">
+          <span class="card-kicker" data-layout-ignore="true">CALIBRATED DREX EVIDENCE</span>
+          <span class="failure-badge" data-layout-ignore="true">FIX #4</span>
+        </div>
+        <div class="metric-line">
+          <span class="metric-big">161ms</span>
+          <span class="card-detail">avg forward pass (<span class="mono-inline">207</span> calls)</span>
+        </div>
+        <p class="card-detail">
+          <span class="mono-inline">25</span> dossiers · <span class="mono-inline">119</span> verbatim citations
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#funnel-header",
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.30, ease: "power4.out" },
+      0.02
+    );
+
+    // // beat-grid: card 1 at 3.82s (0.55s), card 2 at 4.39s (1.12s), card 3 at 4.91s (1.64s), card 4 at 5.34s (2.07s)
+    tl.fromTo("#kpi-1", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" }, 0.55);
+    tl.fromTo("#kpi-2", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" }, 1.12);
+    tl.fromTo("#kpi-3", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" }, 1.64);
+    tl.fromTo("#kpi-4", { opacity: 0, y: 20, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" }, 2.07);
+
+    // // beat-grid: 6.00s (local 2.73s) highlight +20.0pp badge
+    tl.fromTo(
+      "#lift-callout",
+      { scale: 1, boxShadow: "0 0 0 0 rgba(6, 95, 70, 0)" },
+      { scale: 1.05, boxShadow: "0 0 0 6px rgba(16, 185, 129, 0.22)", duration: 0.22, ease: "power2.out", yoyo: true, repeat: 1 },
+      2.73
+    );
+
+    tl.to({}, { duration: 0.2 }, 5.27);
+
+    window.__timelines["scene-2-funnel"] = tl;
+  </script>
+</template>

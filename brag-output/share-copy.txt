@@ -1,0 +1,1 @@
+Introducing SuccessionScout: a code-first GTM Signal Engine that resolves SBA PPP, Texas Comptroller, and DOL Form 5500 filings in Polars and DuckDB, scores retiring-owner signals with Nace.AI Drex in 161ms, and ships verbatim citations directly to CRM. Built with Python, Polars, DuckDB, Crawl4AI, FastAPI, Trigger.dev, and Next.js.

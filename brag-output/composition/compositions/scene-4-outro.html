@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+      background-size: 64px 64px;
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 100px;
+    }
+
+    .outro-panel {
+      width: 100%;
+      max-width: 1560px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 24px;
+      padding: 82px 64px;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 30px;
+    }
+
+    .logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .logo-mark {
+      width: 82px;
+      height: 82px;
+      border-radius: 18px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wordmark {
+      font-size: 70px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: #0f172a;
+    }
+
+    .tagline {
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: #1e293b;
+      max-width: 1120px;
+    }
+
+    .stack-bar {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e40af;
+      background: #dbeafe;
+      border: 1px solid #93c5fd;
+      border-radius: 12px;
+      padding: 16px 30px;
+    }
+
+    .metrics-strip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 4px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-4-outro" data-width="1920" data-height="1080">
+    <div id="outro-card" class="outro-panel">
+      <div id="outro-logo" class="logo-lockup">
+        <div class="logo-mark">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+          </svg>
+        </div>
+        <span class="wordmark">SuccessionScout</span>
+      </div>
+
+      <p id="outro-tagline" class="tagline">
+        Auditable GTM Engineering. Real public filings + calibrated Drex signals.
+      </p>
+
+      <div id="outro-stack" class="stack-bar">
+        Polars · DuckDB · Crawl4AI · Nace.AI Drex · FastAPI · Trigger.dev · Next.js
+      </div>
+
+      <div id="outro-stats" class="metrics-strip">
+        276 TX Entities · +20.0pp Headcount · 207 Drex Calls · 119 Citations
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // // beat-locked: 17.47s (local 0.00s)
+    tl.fromTo(
+      "#outro-card",
+      { opacity: 0, y: 18, filter: "blur(6px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.40, ease: "power4.out" },
+      0.0
+    );
+    tl.fromTo("#outro-tagline", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 0.22);
+    tl.fromTo("#outro-stack", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.26, ease: "power4.out" }, 0.42);
+    tl.fromTo("#outro-stats", { opacity: 0 }, { opacity: 1, duration: 0.26, ease: "power2.out" }, 0.58);
+
+    tl.to({}, { duration: 0.2 }, 3.83);
+
+    window.__timelines["scene-4-outro"] = tl;
+  </script>
+</template>
